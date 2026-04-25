@@ -1,0 +1,227 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+.gw-wrap{font-family:'Syne',sans-serif;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;display:flex;flex-direction:column;min-height:560px;}
+.gw-header{background:#063B2F;padding:16px 20px;display:flex;align-items:center;gap:12px;}
+.gw-hicon{width:36px;height:36px;background:#0F6E56;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.gw-htxt h2{font-size:15px;font-weight:700;color:#9FE1CB;letter-spacing:.02em;}
+.gw-htxt p{font-size:11px;color:#5DCAA5;margin-top:1px;text-transform:uppercase;letter-spacing:.04em;}
+.gw-status{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:#5DCAA5;}
+.gw-dot{width:7px;height:7px;border-radius:50%;background:#1D9E75;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.gw-chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 8px;border-bottom:0.5px solid var(--color-border-tertiary);}
+.gw-chip{font-size:11px;padding:4px 10px;border-radius:20px;background:#E1F5EE;color:#0F6E56;border:0.5px solid #9FE1CB;cursor:pointer;font-family:'Syne',sans-serif;font-weight:500;transition:background .15s;white-space:nowrap;}
+.gw-chip:hover{background:#9FE1CB;}
+@media(prefers-color-scheme:dark){.gw-chip{background:#085041;color:#9FE1CB;border-color:#0F6E56;}.gw-chip:hover{background:#0F6E56;}}
+.gw-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;min-height:300px;max-height:340px;}
+.gw-msg{display:flex;gap:8px;animation:fadeUp .2s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.gw-msg.user{flex-direction:row-reverse;}
+.gw-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-weight:700;margin-top:2px;}
+.gw-av.bot{background:#063B2F;color:#5DCAA5;}
+.gw-av.usr{background:var(--color-background-info);color:var(--color-text-info);}
+.gw-bubble{max-width:82%;padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.65;color:var(--color-text-primary);}
+.gw-msg.bot .gw-bubble{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-bottom-left-radius:4px;}
+.gw-msg.user .gw-bubble{background:#063B2F;color:#E1F5EE;border-bottom-right-radius:4px;}
+.gw-bubble ul{padding-left:16px;margin-top:4px;}
+.gw-bubble li{margin-bottom:3px;}
+.gw-bubble strong{font-weight:700;}
+.gw-typing{display:flex;gap:4px;align-items:center;padding:2px 0;}
+.gw-typing span{width:6px;height:6px;border-radius:50%;background:#1D9E75;animation:bounce 1.2s infinite;}
+.gw-typing span:nth-child(2){animation-delay:.2s;}
+.gw-typing span:nth-child(3){animation-delay:.4s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-5px);}}
+.gw-input-row{padding:12px 14px;border-top:0.5px solid var(--color-border-tertiary);display:flex;gap:8px;align-items:flex-end;}
+.gw-input-row textarea{flex:1;font-family:'Syne',sans-serif;font-size:13px;color:var(--color-text-primary);background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:12px;padding:10px 14px;resize:none;min-height:42px;max-height:100px;line-height:1.5;outline:none;}
+.gw-input-row textarea:focus{border-color:#1D9E75;box-shadow:0 0 0 2px rgba(29,158,117,.15);}
+.gw-input-row textarea::placeholder{color:var(--color-text-tertiary);}
+.gw-send{width:40px;height:40px;background:#063B2F;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s,transform .1s;}
+.gw-send:hover{background:#0F6E56;}
+.gw-send:active{transform:scale(.95);}
+.gw-footer{padding:7px 14px;font-size:10px;color:var(--color-text-tertiary);text-align:center;letter-spacing:.03em;}
+</style>
+
+<h2 class="sr-only">Groundwater Information Chatbot — rule-based assistant for groundwater questions</h2>
+
+<div class="gw-wrap">
+  <div class="gw-header">
+    <div class="gw-hicon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2C8 8 4 10 4 15a8 8 0 0016 0c0-5-4-7-8-13z" fill="#5DCAA5"/>
+        <path d="M12 9c-2 3-4 4-4 7a4 4 0 008 0c0-3-2-4-4-7z" fill="#9FE1CB"/>
+      </svg>
+    </div>
+    <div class="gw-htxt">
+      <h2>Groundwater Assistant</h2>
+      <p>Hydrological information system</p>
+    </div>
+    <div class="gw-status"><div class="gw-dot"></div><span>Online</span></div>
+  </div>
+
+  <div class="gw-chips">
+    <button class="gw-chip" onclick="ask('What is groundwater?')">What is groundwater?</button>
+    <button class="gw-chip" onclick="ask('How is groundwater recharged?')">Recharge process</button>
+    <button class="gw-chip" onclick="ask('What causes groundwater contamination?')">Contamination</button>
+    <button class="gw-chip" onclick="ask('What is an aquifer?')">Aquifers</button>
+    <button class="gw-chip" onclick="ask('How to conserve groundwater?')">Conservation</button>
+    <button class="gw-chip" onclick="ask('How deep is groundwater?')">Depth of water table</button>
+    <button class="gw-chip" onclick="ask('What is the water table?')">Water table</button>
+  </div>
+
+  <div class="gw-msgs" id="msgs">
+    <div class="gw-msg bot">
+      <div class="gw-av bot">GW</div>
+      <div class="gw-bubble">👋 Hello! I'm your <strong>Groundwater Information Assistant</strong>. Ask me about aquifers, water quality, recharge, contamination, conservation, and more. You can also tap the quick-topic chips above!</div>
+    </div>
+  </div>
+
+  <div class="gw-input-row">
+    <textarea id="inp" placeholder="Ask about groundwater..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+    <button class="gw-send" onclick="sendMsg()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" stroke="#9FE1CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+  <div class="gw-footer">Groundwater Information System — rule-based knowledge base</div>
+</div>
+
+<script>
+const KB = [
+  {
+    keys: ['what is groundwater','define groundwater','meaning of groundwater'],
+    answer: `<strong>Groundwater</strong> is water that exists beneath the Earth's surface, filling the pores and cracks in soil, sand, and rock formations.<br><br>It originates mainly from rainfall and snowmelt that seeps (infiltrates) through the ground. Groundwater accounts for about <strong>30% of all freshwater</strong> on Earth and is a critical source for drinking water, irrigation, and industrial use. It moves slowly through underground formations called aquifers.`
+  },
+  {
+    keys: ['what is aquifer','define aquifer','types of aquifer','confined aquifer','unconfined aquifer'],
+    answer: `An <strong>aquifer</strong> is an underground layer of permeable rock, sediment, or soil that holds and transmits groundwater.<br><br><strong>Main types:</strong><ul><li><strong>Unconfined (water table) aquifer</strong> — The upper surface is the water table, directly recharged by rainfall above it.</li><li><strong>Confined aquifer</strong> — Trapped between two impermeable layers; water is under pressure (artesian conditions).</li><li><strong>Perched aquifer</strong> — A small aquifer sitting above the main water table, separated by an impermeable layer.</li></ul>Examples: Gangetic alluvial plains, Deccan basalt aquifers (India).`
+  },
+  {
+    keys: ['water table','depth of water','how deep','depth of groundwater','level of groundwater'],
+    answer: `The <strong>water table</strong> is the upper boundary of the saturated zone — the level at which groundwater fully saturates the ground.<br><br>Its depth varies widely:<ul><li>A few meters in wetlands or riverside areas</li><li>30–300 meters in semi-arid regions</li><li>Over 500 meters in heavily over-exploited areas</li></ul>The water table <strong>rises</strong> during monsoon/recharge seasons and <strong>falls</strong> during dry seasons or with excessive pumping. In India, CGWB monitors water table levels across thousands of wells seasonally.`
+  },
+  {
+    keys: ['recharge','how is groundwater recharged','groundwater recharge','artificial recharge','natural recharge'],
+    answer: `<strong>Groundwater recharge</strong> is the process by which water from the surface enters the saturated zone underground.<br><br><strong>Natural recharge sources:</strong><ul><li>Rainfall infiltration through soil</li><li>Seepage from rivers, lakes, and wetlands</li><li>Snowmelt in mountain regions</li></ul><strong>Artificial recharge methods:</strong><ul><li>Check dams and percolation tanks</li><li>Rainwater harvesting pits</li><li>Injection wells</li><li>Spreading basins / spreading channels</li></ul>Recharge rate depends on soil permeability, slope, vegetation cover, and rainfall intensity.`
+  },
+  {
+    keys: ['contamination','pollutants','groundwater pollution','causes of contamination','water quality problem'],
+    answer: `<strong>Groundwater contamination</strong> occurs when pollutants leach into aquifers from the surface or subsurface.<br><br><strong>Major causes:</strong><ul><li><strong>Agricultural</strong> — Excess fertilizers (nitrates), pesticides</li><li><strong>Industrial</strong> — Heavy metals (arsenic, lead, chromium), solvents</li><li><strong>Sewage & septic systems</strong> — Pathogens, nitrates</li><li><strong>Landfills</strong> — Leachate with chemicals</li><li><strong>Natural</strong> — Arsenic (Bengal delta), fluoride (Rajasthan), iron</li></ul>Once contaminated, aquifers are very difficult and costly to clean. Prevention is far more effective than remediation.`
+  },
+  {
+    keys: ['water quality','test water','how to test','water quality testing','drinking water safe','parameters'],
+    answer: `<strong>Groundwater quality testing</strong> involves measuring physical, chemical, and biological parameters.<br><br><strong>Key parameters:</strong><ul><li><strong>Physical</strong> — Turbidity, color, odor, TDS (Total Dissolved Solids)</li><li><strong>Chemical</strong> — pH, hardness, nitrates, fluoride, arsenic, iron, heavy metals</li><li><strong>Biological</strong> — Coliform bacteria (indicator of fecal contamination)</li></ul><strong>How to test:</strong><ul><li>Collect sample in a clean sterile container</li><li>Send to NABL-accredited lab or State Water Testing Lab</li><li>Field test kits available for basic parameters</li></ul>BIS standard IS:10500 defines permissible limits for drinking water in India.`
+  },
+  {
+    keys: ['conserve','conservation','save groundwater','how to save water','groundwater management','sustainable'],
+    answer: `<strong>Groundwater conservation</strong> is essential to ensure long-term water security.<br><br><strong>Individual & community level:</strong><ul><li>Rainwater harvesting (rooftop systems)</li><li>Reduce irrigation waste — use drip/sprinkler systems</li><li>Fix leaks in pipes and storage tanks</li><li>Plant native, drought-resistant vegetation</li></ul><strong>Policy & large-scale:</strong><ul><li>Regulated groundwater extraction (permits)</li><li>Watershed management programs</li><li>Recharge zones protection</li><li>Promoting treated wastewater reuse</li></ul>India's Jal Shakti Abhiyan targets groundwater recharge across 256 water-stressed districts.`
+  },
+  {
+    keys: ['well','borewell','digging well','tube well','dug well','how to drill'],
+    answer: `<strong>Types of groundwater wells:</strong><ul><li><strong>Dug wells</strong> — Hand-dug shallow wells (5–15 m), suitable for water tables close to the surface</li><li><strong>Tube wells / Borewells</strong> — Drilled mechanically to depths of 30–500 m, fitted with casing and pump</li><li><strong>Artesian wells</strong> — Tap confined aquifers; water rises without pumping due to pressure</li></ul><strong>Key considerations before drilling:</strong><ul><li>Hydrogeological survey to locate aquifer</li><li>Depth and yield estimation</li><li>Local groundwater authority permission (mandatory in many states)</li><li>Casing and sanitary protection to prevent contamination</li></ul>`
+  },
+  {
+    keys: ['over extraction','overuse','depletion','groundwater depletion','falling water table','over exploitation'],
+    answer: `<strong>Groundwater over-extraction</strong> is one of the most serious water challenges globally and in India.<br><br><strong>Consequences:</strong><ul><li>Declining water tables — wells run dry</li><li>Land subsidence (ground sinking)</li><li>Increased pumping costs</li><li>Saltwater intrusion in coastal areas</li><li>River baseflow reduction</li></ul><strong>India context:</strong> India is the world's largest groundwater user. States like Punjab, Haryana, and Rajasthan have <strong>critical overexploitation</strong> levels as per CGWB assessments. The cause is largely paddy cultivation requiring massive irrigation.`
+  },
+  {
+    keys: ['climate change','rainfall','drought','flood','monsoon','impact of climate'],
+    answer: `<strong>Climate change significantly impacts groundwater systems:</strong><ul><li><strong>Erratic rainfall</strong> — Intense but shorter rain events reduce infiltration and recharge</li><li><strong>Droughts</strong> — Longer dry periods increase groundwater demand while reducing recharge</li><li><strong>Floods</strong> — Can cause contamination of shallow aquifers</li><li><strong>Glacial melt</strong> — Short-term increase followed by long-term reduction in river-fed recharge (Himalayan aquifers)</li><li><strong>Sea level rise</strong> — Saltwater intrusion into coastal aquifers</li></ul>Adapting groundwater management to climate variability is a key challenge for water security in South Asia.`
+  },
+  {
+    keys: ['fluoride','arsenic','nitrate','iron','hardness','heavy metal','tds','salinity'],
+    answer: `<strong>Common groundwater contaminants in India:</strong><ul><li><strong>Fluoride</strong> — Naturally high in Rajasthan, AP, Telangana; causes fluorosis (dental/skeletal damage) above 1.5 mg/L</li><li><strong>Arsenic</strong> — Geogenic in Ganga-Brahmaputra delta (West Bengal, Bihar); carcinogenic above 0.01 mg/L</li><li><strong>Nitrate</strong> — From fertilizers and sewage; causes blue baby syndrome in infants above 45 mg/L</li><li><strong>Iron</strong> — Widespread in eastern India; stains, odor, metallic taste above 0.3 mg/L</li><li><strong>TDS / Salinity</strong> — High in arid zones; above 500 mg/L affects taste and health</li></ul>Treatment: RO systems, defluoridation plants, activated alumina filters.`
+  },
+  {
+    keys: ['cgwb','central ground water board','water authority','groundwater authority','regulation','law','policy','act'],
+    answer: `<strong>Groundwater governance in India:</strong><ul><li><strong>CGWB (Central Ground Water Board)</strong> — National apex body for groundwater assessment, development, and regulation under Ministry of Jal Shakti</li><li><strong>State Ground Water Departments</strong> — Each state has its own authority for local regulation and permits</li><li><strong>Model Groundwater Bill</strong> — Provides framework for states to regulate extraction</li><li><strong>Groundwater (Sustainable Management) Act</strong> — Enacted in several states</li></ul>Extraction above certain limits requires NOC (No Objection Certificate) from the authority. Over-exploited blocks have stricter restrictions on new borewells.`
+  },
+  {
+    keys: ['hello','hi','hey','good morning','good evening','howdy'],
+    answer: `Hello! 👋 I'm your <strong>Groundwater Information Assistant</strong>. Ask me anything about groundwater — aquifers, water quality, contamination, conservation, recharge, policies, and more!`
+  },
+  {
+    keys: ['thank','thanks','thank you','great','helpful','good'],
+    answer: `You're welcome! 🌊 Feel free to ask more questions about groundwater anytime. Access to clean groundwater knowledge helps communities make better decisions about this precious resource.`
+  }
+];
+
+const fallback = `I don't have specific information on that topic yet. You can try asking about:<ul><li>What is groundwater / aquifers?</li><li>Groundwater recharge process</li><li>Contamination and water quality</li><li>Conservation and management</li><li>Water table depth</li><li>CGWB and regulations</li></ul>Or rephrase your question and I'll do my best!`;
+
+function getReply(q) {
+  q = q.toLowerCase().trim();
+  for (const item of KB) {
+    for (const k of item.keys) {
+      if (q.includes(k) || k.includes(q.replace(/[^a-z ]/g,''))) {
+        return item.answer;
+      }
+    }
+  }
+  // fuzzy word match
+  const words = q.split(/\s+/).filter(w => w.length > 3);
+  for (const item of KB) {
+    for (const k of item.keys) {
+      for (const w of words) {
+        if (k.includes(w)) return item.answer;
+      }
+    }
+  }
+  return fallback;
+}
+
+const msgs = document.getElementById('msgs');
+const inp = document.getElementById('inp');
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
+}
+
+function addMsg(role, html) {
+  const d = document.createElement('div');
+  d.className = 'gw-msg ' + role;
+  const av = document.createElement('div');
+  av.className = 'gw-av ' + (role === 'bot' ? 'bot' : 'usr');
+  av.textContent = role === 'bot' ? 'GW' : 'You';
+  const b = document.createElement('div');
+  b.className = 'gw-bubble';
+  if (role === 'bot') b.innerHTML = html;
+  else b.textContent = html;
+  d.appendChild(av); d.appendChild(b);
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const d = document.createElement('div');
+  d.className = 'gw-msg bot'; d.id = 'typ';
+  const av = document.createElement('div');
+  av.className = 'gw-av bot'; av.textContent = 'GW';
+  const b = document.createElement('div');
+  b.className = 'gw-bubble';
+  b.innerHTML = '<div class="gw-typing"><span></span><span></span><span></span></div>';
+  d.appendChild(av); d.appendChild(b);
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function ask(text) { inp.value = text; sendMsg(); }
+
+function sendMsg() {
+  const text = inp.value.trim();
+  if (!text) return;
+  addMsg('user', text);
+  inp.value = ''; inp.style.height = 'auto';
+  showTyping();
+  setTimeout(() => {
+    const t = document.getElementById('typ');
+    if (t) t.remove();
+    addMsg('bot', getReply(text));
+  }, 600);
+}
+</script>
